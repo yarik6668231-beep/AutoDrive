@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autodrive</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css?v=20260703-13">
+</head>
+
+<body>
+
+<!-- 🔥 SINGLE SOURCE OF TRUTH -->
+<template id="logo-template">
+  <a href="#" class="logo">
+    <span class="logo__text">
+      AUTO<span class="logo__text--accent">DRIVE</span>
+    </span>
+    <span class="logo__slogan">
+      АВТОСАЛОН І СЕРВІСНИЙ ЦЕНТР
+    </span>
+  </a>
+</template>
+
+<header class="header">
+  <div class="header__container">
+
+    <!-- logo mount -->
+    <div class="js-logo-header"></div>
+
+    <button class="burger js-burger" aria-label="Відкрити меню">
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+
+  </div>
+</header>
+
+<nav class="nav js-nav" aria-hidden="true">
+
+  <div class="nav__header">
+
+    <!-- logo mount -->
+    <div class="js-logo-nav"></div>
+
+    <button class="nav__close js-close" aria-label="Закрити меню">
+      &times;
+    </button>
+
+  </div>
+
+  <ul class="nav__list">
+    <li class="nav__item"><a class="nav__link" href="#">Головна</a></li>
+    <li class="nav__item"><a class="nav__link" href="#catalog">Каталог авто</a></li>
+    <li class="nav__item"><a class="nav__link" href="#">Послуги</a></li>
+    <li class="nav__item"><a class="nav__link" href="#">Тест-драйв</a></li>
+    <li class="nav__item"><a class="nav__link" href="#">Акції</a></li>
+    <li class="nav__item"><a class="nav__link" href="#about">Про нас</a></li>
+    <li class="nav__item"><a class="nav__link" href="contact.html">Контакти</a></li>
+  </ul>
+
+  <button class="nav__button">
+    Замовити дзвінок
+  </button>
+
+</nav>
+
+<div class="services-overlay js-services-overlay" aria-hidden="true"></div>
+
+<section class="services-menu js-services-menu" aria-label="Services menu" aria-hidden="true">
+  <div class="services-menu__inner">
+    <div class="services-menu__header">
+      <div>
+        <h2 class="services-menu__title">НАШІ ПОСЛУГИ</h2>
+        <span class="services-menu__line"></span>
+      </div>
+
+      <button class="services-menu__close js-services-close" type="button" aria-label="Закрити послуги">
+        &times;
+      </button>
+    </div>
+
+    <div class="services-menu__track js-services-track">
+      <article class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <img src="assets/services/service-maintenance.png" alt="">
+        </div>
+        <div>
+          <h3>Технічне обслуговування</h3>
+          <p>Комплексна діагностика та обслуговування вашого авто.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <img src="assets/services/service-repair.png" alt="">
+        </div>
+        <div>
+          <h3>Ремонт будь-якої складності</h3>
+          <p>Професійний ремонт двигуна, підвіски, гальмівної системи та ін.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <img src="assets/services/service-diagnostic.png" alt="">
+        </div>
+        <div>
+          <h3>Діагностика автомобіля</h3>
+          <p>Сучасне обладнання для точної діагностики всіх систем авто.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <img src="assets/services/service-roadside.png" alt="">
+        </div>
+        <div>
+          <h3>Допомога на дорозі 24/7</h3>
+          <p>Оперативна технічна допомога на дорозі у будь-який час доби.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card__icon" aria-hidden="true">
+          <img src="assets/services/service-guarantee.png" alt="">
+        </div>
+        <div>
+          <h3>Гарантія на роботи та запчастини</h3>
+          <p>Надаємо гарантію на всі види робіт та встановлені запчастини.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="services-menu__dots" aria-hidden="true">
+      <span class="is-active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="services-menu__controls">
+      <button class="services-menu__arrow js-services-prev" type="button" aria-label="Попередня послуга">‹</button>
+      <button class="services-menu__arrow js-services-next" type="button" aria-label="Наступна послуга">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="promo-menu js-promo-menu" aria-label="Promotions menu" aria-hidden="true">
+  <div class="promo-menu__slider js-promo-slider">
+    <article class="promo-card is-active">
+      <img class="promo-card__image" src="assets/hero/hero-1.png" alt="Yellow Audi promotion">
+
+      <div class="promo-card__content">
+        <p class="promo-card__label">Акція</p>
+        <h2 class="promo-card__title">ЛІТНЄ ОБСЛУГОВУВАННЯ -20%</h2>
+        <p class="promo-card__text">
+          Підготуй свій автомобіль до нового сезону та отримуйте знижку на обслуговування.
+        </p>
+
+        <a class="promo-card__button" href="#">Детальніше про акцію</a>
+
+        <div class="promo-card__controls">
+          <button class="promo-card__arrow js-promo-prev" type="button" aria-label="Попередня акція">‹</button>
+          <button class="promo-card__arrow js-promo-next" type="button" aria-label="Наступна акція">›</button>
+        </div>
+      </div>
+    </article>
+    <article class="promo-card">
+      <img class="promo-card__image js-promo-unsplash" src="assets/services/service-diagnostic.png" data-query="car diagnostics workshop mechanic" alt="Діагностика автомобіля в сервісному центрі">
+      <div class="promo-card__content">
+        <p class="promo-card__label">Акція</p>
+        <h2 class="promo-card__title">ДІАГНОСТИКА АВТО -15%</h2>
+        <p class="promo-card__text">Комплексна комп’ютерна діагностика двигуна, електроніки, підвіски та гальмівної системи зі знижкою 15%.</p>
+        <a class="promo-card__button" href="contact.html#service">Записатися на діагностику</a>
+        <div class="promo-card__controls">
+          <button class="promo-card__arrow js-promo-prev" type="button" aria-label="Попередня акція">‹</button>
+          <button class="promo-card__arrow js-promo-next" type="button" aria-label="Наступна акція">›</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="promo-card">
+      <img class="promo-card__image js-promo-unsplash" src="assets/contacts/new-car.png" data-query="car dealership trade in customer new car" alt="Обмін автомобіля за програмою Trade-in">
+      <div class="promo-card__content">
+        <p class="promo-card__label">Акція</p>
+        <h2 class="promo-card__title">TRADE-IN: БОНУС 50 000 ГРН</h2>
+        <p class="promo-card__text">Передайте свій автомобіль на оцінку та отримайте додатковий бонус до 50 000 грн при купівлі нового авто з каталогу.</p>
+        <a class="promo-card__button" href="contact.html#new-car">Отримати оцінку авто</a>
+        <div class="promo-card__controls">
+          <button class="promo-card__arrow js-promo-prev" type="button" aria-label="Попередня акція">‹</button>
+          <button class="promo-card__arrow js-promo-next" type="button" aria-label="Наступна акція">›</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<main>
+  <section class="hero" aria-label="Autodrive hero slider">
+    <div class="hero__slides js-hero-slider">
+      <div class="hero__slide is-active">
+        <img src="assets/hero/hero-1.png" alt="Audi A5 on a coastal road">
+      </div>
+      <div class="hero__slide">
+        <img src="assets/hero/hero-2.png" alt="Blue Audi sedan">
+      </div>
+      <div class="hero__slide">
+        <img src="assets/hero/hero-3.png" alt="Audi wagon on a bridge">
+      </div>
+    </div>
+
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span>ТВІЙ ІДЕАЛЬНИЙ</span>
+        <span class="hero__title-accent">АВТОМОБІЛЬ</span>
+        <span>ЧЕКАЄ НА ТЕБЕ</span>
+      </h1>
+
+      <p class="hero__text">
+        широкий вибір авто, вигідні умови та професійний сервіс на кожному етапі
+      </p>
+
+      <div class="hero__actions">
+        <a class="hero__button hero__button--primary" href="#catalog">Переглянути каталог</a>
+        <a class="hero__button hero__button--secondary" href="#">Запис на тест-драйв</a>
+      </div>
+    </div>
+
+    <div class="hero__dots" aria-hidden="true">
+      <span class="hero__dot is-active"></span>
+      <span class="hero__dot"></span>
+      <span class="hero__dot"></span>
+    </div>
+  </section>
+
+  <section class="catalog js-catalog" id="catalog" aria-label="Car catalog">
+    <div class="catalog__inner">
+      <div class="catalog__top">
+        <div>
+          <h2 class="catalog__title">КАТАЛОГ АВТО</h2>
+          <span class="catalog__line"></span>
+        </div>
+
+        <a class="catalog__view-all" href="catalog.html">
+          Переглянути всі авто
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="catalog__filters" aria-label="Фільтр каталогу">
+        <button class="catalog__filter is-active js-catalog-filter" type="button" data-filter="all">Всі авто</button>
+        <button class="catalog__filter js-catalog-filter" type="button" data-filter="new">Нові</button>
+        <button class="catalog__filter js-catalog-filter" type="button" data-filter="used">З пробігом</button>
+        <button class="catalog__filter js-catalog-filter" type="button" data-filter="premium">Преміум</button>
+        <button class="catalog__filter js-catalog-filter" type="button" data-filter="electric">Електроавтомобілі</button>
+        <button class="catalog__filter js-catalog-filter" type="button" data-filter="suv">SUV</button>
+        <button class="catalog__filter js-catalog-filter" type="button" data-filter="sport">Спорт</button>
+      </div>
+
+      <div class="catalog__grid">
+        <article class="car-card js-car-card" data-category="new premium suv">
+          <img class="car-card__image" src="assets/hero/hero-2.png" alt="Audi Q3">
+          <div class="car-card__body">
+            <p class="car-card__status">Нове авто</p>
+            <h3 class="car-card__title">Audi Q3</h3>
+            <p class="car-card__price">від 1 300 500 грн</p>
+            <ul class="car-card__meta">
+              <li>2.2 л</li>
+              <li>Автомат</li>
+              <li>Передній</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="car-card js-car-card" data-category="used premium">
+          <img class="car-card__image" src="assets/hero/hero-3.png" alt="Audi A6 Avant">
+          <div class="car-card__body">
+            <p class="car-card__status">З пробігом</p>
+            <h3 class="car-card__title">Audi A6 Avant</h3>
+            <p class="car-card__price">від 980 000 грн</p>
+            <ul class="car-card__meta">
+              <li>3.0 л</li>
+              <li>Автомат</li>
+              <li>Повний</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="car-card js-car-card" data-category="new electric premium">
+          <img class="car-card__image" src="assets/hero/hero-1.png" alt="Audi e-tron">
+          <div class="car-card__body">
+            <p class="car-card__status">Електроавто</p>
+            <h3 class="car-card__title">Audi e-tron</h3>
+            <p class="car-card__price">від 2 120 000 грн</p>
+            <ul class="car-card__meta">
+              <li>450 км</li>
+              <li>Автомат</li>
+              <li>Повний</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="car-card js-car-card" data-category="new premium suv">
+          <img class="car-card__image" src="assets/catalog/audi-sq5.png" alt="Audi SQ5">
+          <div class="car-card__body">
+            <p class="car-card__status">Нове авто</p>
+            <h3 class="car-card__title">Audi SQ5</h3>
+            <p class="car-card__price">від 2 180 000 грн</p>
+            <ul class="car-card__meta">
+              <li>3.0 л</li>
+              <li>Автомат</li>
+              <li>Повний</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="car-card js-car-card" data-category="new premium suv">
+          <img class="car-card__image" src="assets/catalog/audi-q5.png" alt="Audi Q5">
+          <div class="car-card__body">
+            <p class="car-card__status">Нове авто</p>
+            <h3 class="car-card__title">Audi Q5</h3>
+            <p class="car-card__price">від 1 790 000 грн</p>
+            <ul class="car-card__meta">
+              <li>2.0 л</li>
+              <li>Автомат</li>
+              <li>Повний</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="car-card js-car-card" data-category="new premium suv sport">
+          <img class="car-card__image" src="assets/catalog/audi-rs-q8.png" alt="Audi RS Q8">
+          <div class="car-card__body">
+            <p class="car-card__status">Преміум SUV</p>
+            <h3 class="car-card__title">Audi RS Q8</h3>
+            <p class="car-card__price">від 4 250 000 грн</p>
+            <ul class="car-card__meta">
+              <li>4.0 л</li>
+              <li>Автомат</li>
+              <li>Повний</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us" id="about">
+    <div class="why-us__inner">
+      <div class="why-us__info">
+        <h2 class="why-us__title">ЧОМУ ОБИРАЮТЬ НАС?</h2>
+        <span class="why-us__line"></span>
+
+        <div class="why-us__content">
+          <img class="why-us__image" src="assets/footer/service-workshop.png" alt="Сервісний центр Autodrive">
+
+          <ul class="why-us__list">
+            <li class="why-us__item">
+              <img src="assets/footer/experience.png" alt="">
+              <div>
+                <h3>Понад 10 років на ринку</h3>
+                <p>Досвід та довіра тисяч клієнтів</p>
+              </div>
+            </li>
+            <li class="why-us__item">
+              <img src="assets/footer/choice.png" alt="">
+              <div>
+                <h3>Широкий вибір авто</h3>
+                <p>Нові та авто з пробігом на будь-який смак</p>
+              </div>
+            </li>
+            <li class="why-us__item">
+              <img src="assets/footer/credit.png" alt="">
+              <div>
+                <h3>Вигідні умови кредитування</h3>
+                <p>Індивідуальний підхід та найкращі ставки</p>
+              </div>
+            </li>
+            <li class="why-us__item">
+              <img src="assets/footer/team.png" alt="">
+              <div>
+                <h3>Професійна команда</h3>
+                <p>Фахівці, які люблять свою справу</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card__info">
+          <h2>ЗВ'ЯЖІТЬСЯ З НАМИ</h2>
+          <ul>
+            <li>м. Івано-Франківськ,<br>Північний Бульвар, 5б</li>
+            <li>+38 (067) 123 45 67</li>
+            <li>info@autodrive.ua</li>
+            <li>Пн-Пт: 09:00 - 19:00<br>Сб-Нд: 10:00 - 17:00</li>
+          </ul>
+        </div>
+        <div class="contact-card__map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2621.326464396076!2d24.70632087354124!3d48.928223417921764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4730c10e037eb311%3A0x7d82b2f013796188!2z0KjQutC-0LvQsCDQmtC-0LzQvyfRjtGC0LXRgNC90L7RlyDQnNCw0LnRgdGC0LXRgNC90L7RgdGC0ZY!5e0!3m2!1suk!2sua!4v1782822594909!5m2!1suk!2sua" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="footer__logo">AUTO<span>DRIVE</span></a>
+        <p>автосалон та сервісний центр</p>
+        <div class="footer__socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a class="footer__fast-icon" href="https://uk.wikipedia.org/wiki/Пол_Вокер" target="_blank" rel="noopener noreferrer" aria-label="Пол Вокер — відкрити у новій вкладці"><span aria-hidden="true">F</span></a>
+          <a class="footer__play-icon" href="#" aria-label="YouTube"><span aria-hidden="true">▶</span></a>
+        </div>
+      </div>
+
+      <div class="footer__column">
+        <h3>НАВІГАЦІЯ</h3>
+        <a href="#">Головна</a>
+        <a href="#catalog">Каталог авто</a>
+        <a href="#">Послуги</a>
+        <a href="#">Тест-драйв</a>
+      </div>
+
+      <div class="footer__column">
+        <h3>КОМПАНІЯ</h3>
+        <a href="#about">Про нас</a>
+        <a href="#">Акції</a>
+        <a href="#">Новини</a>
+        <a href="contact.html">Контакти</a>
+      </div>
+
+      <div class="footer__column">
+        <h3>ПОСЛУГИ</h3>
+        <a href="#">Технічне обслуговування</a>
+        <a href="#">Ремонт</a>
+        <a href="#">Діагностика</a>
+        <a href="#">Допомога на дорозі</a>
+      </div>
+
+      <div class="footer__subscribe">
+        <h3>ПІДПИСУЙТЕСЬ НА НОВИНИ</h3>
+        <p>Отримуйте найкращі пропозиції та новини першими</p>
+        <form class="footer__form">
+          <input type="email" placeholder="Ваш email" aria-label="Ваш email">
+          <button type="submit" aria-label="Підписатися">→</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const tpl = document.getElementById('logo-template');
+
+  document.querySelector('.js-logo-header')
+    .appendChild(tpl.content.cloneNode(true));
+
+  document.querySelector('.js-logo-nav')
+    .appendChild(tpl.content.cloneNode(true));
+</script>
+
+
+
+<!-- callback modal -->
+<div class="callback-modal js-callback-modal" aria-hidden="true">
+  <button class="callback-modal__backdrop js-callback-close" type="button" aria-label="Закрити форму"></button>
+  <section class="callback-modal__panel" role="dialog" aria-modal="true" aria-labelledby="callback-title">
+    <button class="callback-modal__close js-callback-close" type="button" aria-label="Закрити">×</button>
+    <p class="callback-modal__eyebrow">ЗВОРОТНИЙ ДЗВІНОК</p>
+    <h2 id="callback-title">МИ ЗАТЕЛЕФОНУЄМО ВАМ</h2>
+    <p class="callback-modal__lead">Залиште контакти — менеджер зв’яжеться з вами у вибраний день.</p>
+    <form class="callback-form js-callback-form">
+      <label>Ваше ім’я<input name="name" type="text" placeholder="Введіть ім’я" autocomplete="name" required></label>
+      <label>Номер телефону<input name="phone" type="tel" placeholder="+38 (___) ___-__-__" autocomplete="tel" required></label>
+      <label>Зручна дата<input name="date" type="date" required></label>
+      <label>Коментар<textarea name="comment" placeholder="Напишіть, з якого питання вам зателефонувати"></textarea></label>
+      <button class="callback-form__submit" type="submit">Замовити дзвінок</button>
+      <p class="callback-form__privacy">Натискаючи кнопку, ви погоджуєтеся на обробку контактних даних.</p>
+      <output class="callback-form__result" aria-live="polite"></output>
+    </form>
+  </section>
+</div>
+
+<!-- test drive modal -->
+<div class="testdrive-modal js-testdrive-modal" aria-hidden="true">
+  <button class="testdrive-modal__backdrop js-testdrive-close" type="button" aria-label="Закрити"></button>
+  <section class="testdrive-modal__panel" role="dialog" aria-modal="true" aria-labelledby="testdrive-title">
+    <button class="testdrive-modal__close js-testdrive-close" type="button" aria-label="Закрити">×</button>
+    <div class="testdrive-modal__intro">
+      <p>ТЕСТ-ДРАЙВ</p>
+      <h2 id="testdrive-title">ВІДЧУЙТЕ АВТОМОБІЛЬ У РУСІ</h2>
+      <span>Заповніть форму — менеджер підтвердить наявність автомобіля та погодить зручний час.</span>
+      <ul><li>Індивідуальна консультація</li><li>Знайомство з комплектацією</li><li>Маршрут містом</li><li>Безкоштовна участь</li></ul>
+    </div>
+    <form class="testdrive-form js-testdrive-form">
+      <label>Ваше ім’я<input name="name" required autocomplete="name" placeholder="Ім’я"></label>
+      <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+38 (___) ___-__-__"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+      <label>Бажана дата<input name="date" type="date" required></label>
+      <label>Автомобіль<select name="car" required><option value="">Оберіть модель</option><option>Audi Q7</option><option>BMW X5</option><option>Mercedes-Benz GLE</option><option>Tesla Model Y</option><option>Toyota Land Cruiser</option><option>Інша модель</option></select></label>
+      <label>Місто<select name="location"><option>Івано-Франківськ</option><option>Львів</option><option>Київ</option></select></label>
+      <label class="testdrive-form__wide">Коментар<textarea name="comment" placeholder="Побажання щодо моделі або часу"></textarea></label>
+      <button class="testdrive-form__submit" type="submit">Записатися на тест-драйв</button>
+      <output class="testdrive-form__result" aria-live="polite"></output>
+    </form>
+  </section>
+</div>
+<script src="js/script.js"></script>
+<script src="js/back-to-top.js"></script></body>
+</html>
+

@@ -1,0 +1,31 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каталог авто — Autodrive</title><link rel="stylesheet" href="css/reset.css"><link rel="stylesheet" href="css/catalog.css?v=20260703-15"></head><body>
+<header><a class="logo" href="index.html">AUTO<span>DRIVE</span><small>автосалон і сервісний центр</small></a><nav><a href="index.html">Головна</a><a class="active" href="catalog.html">Каталог авто</a><a href="index.html">Послуги</a><a href="contact.html">Контакти</a></nav><a class="phone" href="tel:+380671234567">☎ +38 (067) 123-45-67</a><a class="mobile-home-return" href="index.html" aria-label="Повернутися на головну сторінку"><span aria-hidden="true">←</span> На головну</a></header>
+<main><section class="hero"><div><p><a href="index.html">Головна</a> / Каталог авто</p><h1>Каталог <span>авто</span></h1><span>Знайдіть автомобіль, який підходить саме вам</span></div><aside><b>Потрібна допомога у виборі авто?</b><small>Наш менеджер підбере найкращий варіант</small><a href="contact.html">Отримати консультацію →</a></aside></section>
+<section class="search"><div class="tabs"><button class="active" data-condition="">Пошук авто</button><button data-condition="new">Нові авто</button><button data-condition="used">З пробігом</button></div><div class="selects">
+<label>Марка<select id="make"><option value="">Всі марки</option></select></label><label>Модель<select id="model"><option value="">Всі моделі</option></select></label><label>Рік випуску<select id="year"><option value="">Всі роки</option></select></label><label>Тип палива<select id="fuel"><option value="">Всі типи</option></select></label><label>Коробка передач<select id="gear"><option value="">Всі коробки</option></select></label><label>Кузов<select id="body"><option value="">Всі типи</option></select></label></div><div class="search-actions"><button class="clear" id="clear">× Скинути параметри</button><button class="yellow" id="apply">Показати авто</button></div></section>
+<div id="notice" class="notice" role="status" hidden></div>
+<div class="layout"><aside class="filters"><div class="filter-title"><b>Фільтри</b><button id="reset">Скинути</button></div><fieldset><legend>Ціна, грн</legend><div class="values"><output id="minPriceOut"></output><span>—</span><output id="maxPriceOut"></output></div><input id="minPrice" type="range" min="0" max="5000000" step="50000" value="0"><input id="maxPrice" type="range" min="0" max="5000000" step="50000" value="5000000"></fieldset><fieldset><legend>Марка</legend><div class="make-filter-tools"><label class="make-search"><span class="sr-only">Пошук марки</span><input id="makeSearch" type="search" placeholder="Знайти марку..." autocomplete="off"></label></div><div id="makeChecks" class="checks"></div><div class="make-pages" aria-label="Гортання марок"><button id="makePrev" type="button" aria-label="Попередні марки">‹</button><span id="makePageInfo" aria-live="polite"></span><button id="makeNext" type="button" aria-label="Наступні марки">›</button></div></fieldset><fieldset><legend>Тип палива</legend><div id="fuelChecks" class="checks"></div></fieldset><fieldset><legend>Рік випуску</legend><div class="values"><output id="minYearOut"></output><span>—</span><output id="maxYearOut"></output></div><input id="minYear" type="range" min="2019" max="2025" value="2019"><input id="maxYear" type="range" min="2019" max="2025" value="2025"></fieldset></aside>
+<section class="results"><div class="result-head"><div><h2>Знайдено: <span id="count">0</span> авто</h2></div><label>Сортування <select id="sort"><option value="featured">Рекомендовані</option><option value="asc">Спочатку дешевші</option><option value="desc">Спочатку дорожчі</option><option value="newest">Спочатку нові</option></select></label></div><div id="grid" class="grid"></div><nav id="pagination" class="pagination" aria-label="Сторінки каталогу"></nav><div id="empty" class="empty" hidden><b>Авто не знайдено</b><p>Змініть або скиньте параметри пошуку.</p><button class="yellow" id="emptyReset">Скинути фільтри</button></div></section></div></main>
+<!-- car details modal -->
+<div class="car-modal" id="carModal" aria-hidden="true">
+  <button class="car-modal__backdrop" type="button" data-close-car aria-label="Закрити"></button>
+  <section class="car-modal__panel" role="dialog" aria-modal="true" aria-labelledby="carModalTitle">
+    <button class="car-modal__close" type="button" data-close-car aria-label="Закрити">×</button>
+    <div class="car-modal__media"><img id="carModalImage" alt=""><span id="carModalStatus"></span><div id="carModalGallery" class="car-modal__gallery" aria-label="Фотографії автомобіля"></div></div>
+    <div class="car-modal__content">
+      <p class="car-modal__eyebrow">ІНФОРМАЦІЯ ПРО АВТОМОБІЛЬ</p>
+      <h2 id="carModalTitle"></h2>
+      <p class="car-modal__price" id="carModalPrice"></p>
+      <dl class="car-modal__specs">
+        <div><dt>Рік випуску</dt><dd id="carModalYear"></dd></div>
+        <div><dt>Двигун / запас ходу</dt><dd id="carModalEngine"></dd></div>
+        <div><dt>Тип палива</dt><dd id="carModalFuel"></dd></div>
+        <div><dt>Коробка передач</dt><dd id="carModalGear"></dd></div>
+        <div><dt>Тип кузова</dt><dd id="carModalBody"></dd></div>
+        <div><dt>Стан</dt><dd id="carModalCondition"></dd></div>
+      </dl>
+      <p class="car-modal__note">Характеристики відповідають обраній позиції каталогу. Точну комплектацію та історію конкретного автомобіля менеджер підтвердить за VIN.</p>
+      <div class="car-modal__actions"><a href="tel:+380671234567">Зателефонувати</a><button type="button" id="carModalRequest">Залишити заявку</button></div>
+    </div>
+  </section>
+</div><footer><a class="logo" href="index.html">AUTO<span>DRIVE</span></a><p>© 2026 Autodrive</p></footer><script src="js/catalog.js?v=20260703-10"></script><script src="js/back-to-top.js"></script></body></html>
